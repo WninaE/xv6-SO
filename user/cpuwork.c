@@ -38,7 +38,7 @@ main(void)
     }
 
     // Consultar los contadores mientras los hijos existen
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < 10000; i++) {
         cantidad = getprocs(procesos, 64);
 
         if (cantidad >= 0) {
@@ -53,7 +53,6 @@ main(void)
             }
         }
 
-        sleep(1);
     }
 
     // Esperar a que terminen los tres hijos
@@ -68,10 +67,10 @@ main(void)
 
     for (i = 0; i < NCHILDREN; i++) {
         printf("%d\t%s\t\t%d\t\t%d\n",
-               resultados[i].pid,
-               resultados[i].name,
-               resultados[i].state,
-               resultados[i].dispatches);
+            resultados[i].pid,
+            resultados[i].name,
+            resultados[i].state,
+            resultados[i].dispatches);
     }
 
     printf("\nTicks transcurridos: %d\n", fin - inicio);
