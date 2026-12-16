@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->dispatches = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -163,6 +164,7 @@ freeproc(struct proc *p)
   p->pagetable = 0;
   p->sz = 0;
   p->pid = 0;
+  p->dispatches = 0;
   p->name[0] = 0;
   p->chan = 0;
   p->killed = 0;
@@ -448,6 +450,7 @@ scheduler(void)
         // Switch to chosen process.  It is the process's job
         // to release its lock and then reacquire it
         // before jumping back to us.
+        p->dispatches++;
         p->state = RUNNING;
         c->proc = p;
         swtch(&c->context, &p->context);
@@ -700,4 +703,44 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+
+int
+kgetprocs(uint64 addr, int max)
+{
+  struct proc *p;
+  struct procinfo info;
+  struct proc *current = myproc();
+  int count = 0;
+
+  if (max < 0)
+    return -1;
+
+  if (max > NPROC)
+    max = NPROC;
+
+  for (p = proc; p < &proc[NPROC] && count < max; p++) {
+    acquire(&p->lock);
+
+    if (p->state != UNUSED) {
+      info.pid = p->pid;
+      safestrcpy(info.name, p->name, sizeof(info.name));
+      info.state = p->state;
+      info.dispatches = p->dispatches;
+
+      release(&p->lock);
+
+      if (copyout(current->pagetable, current->sz,
+                  addr + count * sizeof(info),
+                  (char *)&info, sizeof(info)) < 0)
+        return -1;
+
+      count++;
+    } else {
+      release(&p->lock);
+    }
+  }
+
+  return count;
 }
