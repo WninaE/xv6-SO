@@ -388,6 +388,12 @@ sys_open(void)
     itrunc(ip);
   }
 
+  // O_APPEND: el desplazamiento inicial es el final del archivo,
+  // asi "echo texto >> archivo" agrega en vez de sobrescribir.
+  if ((omode & O_APPEND) && ip->type == T_FILE) {
+    f->off = ip->size;
+  }
+
   iunlock(ip);
   end_op();
 

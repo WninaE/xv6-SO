@@ -705,7 +705,11 @@ procdump(void)
   }
 }
 
-
+// Entregable 2 (y 4A): copia al arreglo de usuario 'addr' hasta 'max'
+// registros struct procinfo, uno por cada proceso no UNUSED.
+// Se toma p->lock para leer un estado consistente de cada proceso y se
+// suelta antes de copyout(), que puede necesitar dormir/fallar.
+// Devuelve cuantos procesos copio, o -1 si los parametros no son validos.
 int
 kgetprocs(uint64 addr, int max)
 {
@@ -714,7 +718,7 @@ kgetprocs(uint64 addr, int max)
   struct proc *current = myproc();
   int count = 0;
 
-  if (max < 0)
+  if (addr == 0 || max < 0)
     return -1;
 
   if (max > NPROC)

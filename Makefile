@@ -131,7 +131,7 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 .PRECIOUS: %.o
 
 UPROGS=\
-    $U/_psinfo\
+	$U/_psinfo\
 	$U/_cpuwork\
 	$U/_cat\
 	$U/_echo\
@@ -156,9 +156,8 @@ UPROGS=\
 	$U/_fileinfo\
 	$U/_meminfo\
 	$U/_memtest\
-	$U/_fileinfo\
 	$U/_iotest\
-
+	$U/_sectest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
