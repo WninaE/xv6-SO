@@ -151,6 +151,7 @@ UPROGS=\
 	$U/_forphan\
 	$U/_dorphan\
 	$U/_sync\
+	$U/_fileinfo\
 	$U/_meminfo\
 	$U/_memtest\
 
