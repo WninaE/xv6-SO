@@ -78,6 +78,13 @@ struct trapframe {
 
 enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 
+struct procinfo {
+    int pid;
+    char name[16];
+    int state;
+    int dispatches;
+};
+
 // Per-process state
 struct proc {
   struct spinlock lock;
@@ -88,6 +95,7 @@ struct proc {
   int killed;           // If non-zero, have been killed
   int xstate;           // Exit status to be returned to parent's wait
   int pid;              // Process ID
+  int dispatches;       // Numero de veces que el proceso fue seleccionado
 
   // wait_lock must be held when using this:
   struct proc *parent; // Parent process

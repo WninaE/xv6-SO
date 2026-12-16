@@ -3,6 +3,13 @@
 struct stat;
 struct meminfo;
 
+struct procinfo {
+    int pid;
+    char name[16];
+    int state;
+    int dispatches;
+};
+
 // system calls
 int fork(void);
 int exit(int) __attribute__((noreturn));
@@ -25,6 +32,7 @@ int getpid(void);
 char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
+int getprocs(struct procinfo *, int);
 int sync(void);
 int meminfo(struct meminfo *);
 

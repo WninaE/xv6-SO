@@ -112,6 +112,18 @@ sys_uptime(void)
   return xticks;
 }
 
+
+uint64
+sys_getprocs(void)
+{
+  uint64 addr;
+  int max;
+
+  argaddr(0, &addr);
+  argint(1, &max);
+
+  return kgetprocs(addr, max);
+}
 // Entregable 1 (y 4A): int meminfo(struct meminfo *info)
 // Llena una struct meminfo con datos del nucleo y la copia a la
 // direccion de usuario 'info'. Devuelve 0 si todo va bien y -1 si
