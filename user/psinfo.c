@@ -1,7 +1,22 @@
 #include "kernel/types.h"
 #include "kernel/stat.h"
 #include "user/user.h"
-#include "kernel/proc.h"
+
+
+char *
+estado_nombre(int estado)
+{
+    switch (estado) {
+    case 0: return "UNUSED";
+    case 1: return "USED";
+    case 2: return "SLEEPING";
+    case 3: return "RUNNABLE";
+    case 4: return "RUNNING";
+    case 5: return "ZOMBIE";
+    default: return "DESCONOCIDO";
+    }
+}
+
 
 int
 main(void)
@@ -19,12 +34,13 @@ main(void)
     printf("PID\tNOMBRE\t\tESTADO\t\tDESPACHOS\n");
 
     for (int i = 0; i < cantidad; i++) {
-        printf("%d\t%s\t\t%d\t\t%d\n",
-               procesos[i].pid,
-               procesos[i].name,
-               procesos[i].state,
-               procesos[i].dispatches);
+        printf("%d\t%s\t\t%s\t\t%d\n",
+            procesos[i].pid,
+            procesos[i].name,
+            estado_nombre(procesos[i].state),
+            procesos[i].dispatches);
     }
 
     exit(0);
 }
+
