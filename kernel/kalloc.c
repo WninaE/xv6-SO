@@ -80,3 +80,20 @@ kalloc(void)
     memset((char *)r, 5, PGSIZE); // fill with junk
   return (void *)r;
 }
+
+// Entregable 1: cuenta los marcos de pagina que hay en la lista
+// de memoria fisica libre (kmem.freelist).
+// Se toma kmem.lock para que otra CPU no modifique la lista
+// (kalloc/kfree) mientras la recorremos.
+uint64
+kfreepages(void)
+{
+  struct run *r;
+  uint64 n = 0;
+
+  acquire(&kmem.lock);
+  for (r = kmem.freelist; r; r = r->next)
+    n++;
+  release(&kmem.lock);
+  return n;
+}
