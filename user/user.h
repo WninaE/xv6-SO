@@ -1,6 +1,7 @@
 #define SBRK_ERROR ((char *)-1)
 
 struct stat;
+struct meminfo;
 
 struct procinfo {
     int pid;
@@ -33,6 +34,7 @@ int pause(int);
 int uptime(void);
 int getprocs(struct procinfo *, int);
 int sync(void);
+int meminfo(struct meminfo *);
 
 // ulib.c
 int stat(const char *, struct stat *);

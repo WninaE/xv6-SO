@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "meminfo.h"
 
 uint64
 sys_exit(void)
@@ -122,4 +123,37 @@ sys_getprocs(void)
   argint(1, &max);
 
   return kgetprocs(addr, max);
+}
+// Entregable 1 (y 4A): int meminfo(struct meminfo *info)
+// Llena una struct meminfo con datos del nucleo y la copia a la
+// direccion de usuario 'info'. Devuelve 0 si todo va bien y -1 si
+// el puntero no es valido.
+uint64
+sys_meminfo(void)
+{
+  uint64 uaddr;           // direccion de usuario (no se usa directamente)
+  struct meminfo info;    // copia local, vive en la pila del nucleo
+  struct proc *p = myproc();
+
+  argaddr(0, &uaddr);
+
+  // Validacion de parametros (Entregable 4A):
+  // puntero nulo o que no cabe dentro del espacio del proceso.
+  if (uaddr == 0)
+    return -1;
+  if (uaddr >= p->sz || uaddr + sizeof(info) > p->sz ||
+      uaddr + sizeof(info) < uaddr)  // desbordamiento
+    return -1;
+
+  info.pagesize  = PGSIZE;
+  info.freepages = kfreepages();
+  info.freebytes = info.freepages * PGSIZE;
+  info.procsize  = p->sz;
+
+  // Nunca escribimos en 'uaddr' directamente: copyout() recorre la
+  // tabla de paginas del proceso y falla (-1) si la pagina no esta
+  // mapeada o no es escribible por el usuario.
+  if (copyout(p->pagetable, p->sz, uaddr, (char *)&info, sizeof(info)) < 0)
+    return -1;
+  return 0;
 }
