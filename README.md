@@ -10,9 +10,9 @@ núcleo.
 
 | Integrante | Responsabilidad principal |
 |---|---|
-| _Nombre Apellido 1_ | Entregable 1: memoria (`meminfo`, `memtest`) |
-| _Nombre Apellido 2_ | Entregable 2: procesos (`psinfo`, `cpuwork`) |
-| _Nombre Apellido 3_ | Entregable 3: archivos y E/S (`fileinfo`, `iotest`) |
+| _Raul Farid Banchello Pino Rojas_ | Entregable 1: memoria (`meminfo`, `memtest`) |
+| _Hugo Antonio Ordoño Quispe_ | Entregable 2: procesos (`psinfo`, `cpuwork`) |
+| _William Andre Nina Estuco_ | Entregable 3: archivos y E/S (`fileinfo`, `iotest`) |
 
 El Entregable 4 (seguridad, `sectest` y comparación xv6 vs. Linux) se trabajó
 entre todos.
