@@ -14,12 +14,14 @@ núcleo.
 | _Hugo Antonio Ordoño Quispe_ | Entregable 2: procesos (`psinfo`, `cpuwork`) |
 | _William Andre Nina Estuco_ | Entregable 3: archivos y E/S (`fileinfo`, `iotest`) |
 
+
 El Entregable 4 (seguridad, `sectest` y comparación xv6 vs. Linux) se trabajó
 entre todos.
 
 ## Versión base de xv6
 
 - Repositorio original: <https://github.com/mit-pdos/xv6-riscv>
+- Enlace del video : <https://youtu.be/taIRRmCZHVc>
 - Rama `riscv`, commit base: **`fa2ddcb7ca87a77af579380a6eafd5aff163b44f`**
 
 Se conservan el archivo `LICENSE` y el `README` originales del MIT, con sus
