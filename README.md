@@ -21,7 +21,7 @@ entre todos.
 ## Versión base de xv6
 
 - Repositorio original: <https://github.com/mit-pdos/xv6-riscv>
-- Enlace del video : <https://youtu.be/taIRRmCZHVc>
+- Enlace del video : <https://youtu.be/BEKBx_eRKHM>
 - Rama `riscv`, commit base: **`fa2ddcb7ca87a77af579380a6eafd5aff163b44f`**
 
 Se conservan el archivo `LICENSE` y el `README` originales del MIT, con sus
